@@ -13,6 +13,7 @@ const projects = [
         url: "https://alihan1mudayetoglu-web.github.io/alihan.com/",
         status: "Yayında"
     },
+
     {
         title: "YazıHız",
         category: "Araçlar",
@@ -22,6 +23,7 @@ const projects = [
         url: "https://alihan1mudayetoglu-web.github.io/yazihiz/",
         status: "Yayında"
     },
+
     {
         title: "SiberAjan",
         category: "Diğer",
@@ -30,16 +32,17 @@ const projects = [
         color: "blue",
         url: "https://alihan1mudayetoglu-web.github.io/siber-ajan/",
         status: "Yayında"
-    }
-    {
-    title: "PLAYZONE",
-    category: "Oyun",
-    description: "Birbirinden eğlenceli oyunları tek bir platformda keşfet ve oyna.",
-    icon: "🎮",
-    color: "purple",
-    url: "https://alihan1mudayetoglu-web.github.io/PLAYZONE/",
-    status: "Yayında"
     },
+
+    {
+        title: "PLAYZONE",
+        category: "Oyun",
+        description: "Birbirinden eğlenceli oyunları tek bir platformda keşfet ve oyna.",
+        icon: "🎮",
+        color: "purple",
+        url: "https://alihan1mudayetoglu-web.github.io/PLAYZONE/",
+        status: "Yayında"
+    }
 ];
 
 // ==========================================
@@ -76,6 +79,7 @@ function escapeHTML(value) {
 // ==========================================
 
 function renderProjects() {
+
     if (!projectsGrid) return;
 
     const searchText = searchInput
@@ -83,6 +87,7 @@ function renderProjects() {
         : "";
 
     const filteredProjects = projects.filter(project => {
+
         const matchesCategory =
             selectedCategory === "Tümü" ||
             project.category === selectedCategory;
@@ -101,6 +106,7 @@ function renderProjects() {
     projectsGrid.innerHTML = "";
 
     filteredProjects.forEach(project => {
+
         const card = document.createElement("article");
 
         card.className = "project-card";
@@ -116,10 +122,11 @@ function renderProjects() {
 
         card.innerHTML = `
             <div class="project-image ${color}">
-                <span>${icon}</span>
+                <span class="placeholder-icon">${icon}</span>
             </div>
 
             <div class="project-info">
+
                 <span class="project-category">${category}</span>
 
                 <h3>${title}</h3>
@@ -127,6 +134,7 @@ function renderProjects() {
                 <p>${description}</p>
 
                 <div class="project-bottom">
+
                     <span class="project-status">${status}</span>
 
                     ${
@@ -139,20 +147,24 @@ function renderProjects() {
                                </a>`
                             : `<span class="project-link">Yakında</span>`
                     }
+
                 </div>
             </div>
         `;
 
         projectsGrid.appendChild(card);
+
     });
 
-    // Proje sayısını güncelle
+    // PROJE SAYISI
+
     if (projectCount) {
         projectCount.textContent =
             `${String(filteredProjects.length).padStart(2, "0")} PROJECTS`;
     }
 
-    // Sonuç bulunamadığında mesajı göster
+    // SONUÇ BULUNAMADI MESAJI
+
     if (emptyMessage) {
         emptyMessage.style.display =
             filteredProjects.length === 0 ? "block" : "none";
@@ -174,7 +186,9 @@ if (searchInput) {
 const filterButtons = document.querySelectorAll(".filter");
 
 filterButtons.forEach(button => {
+
     button.addEventListener("click", () => {
+
         filterButtons.forEach(filter => {
             filter.classList.remove("active");
         });
@@ -184,7 +198,9 @@ filterButtons.forEach(button => {
         selectedCategory = button.dataset.category || "Tümü";
 
         renderProjects();
+
     });
+
 });
 
 // ==========================================
@@ -195,20 +211,41 @@ const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
 if (menuToggle && navLinks) {
+
     menuToggle.addEventListener("click", () => {
-        const isOpen = navLinks.classList.toggle("active");
+
+        // CSS ile aynı sınıf: open
+        const isOpen = navLinks.classList.toggle("open");
 
         menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Menüyü kapat" : "Menüyü aç"
+        );
+
         menuToggle.textContent = isOpen ? "✕" : "☰";
+
     });
 
+    // Menü bağlantısına tıklanınca menüyü kapat
+
     navLinks.querySelectorAll("a").forEach(link => {
+
         link.addEventListener("click", () => {
-            navLinks.classList.remove("active");
+
+            navLinks.classList.remove("open");
+
             menuToggle.setAttribute("aria-expanded", "false");
+
+            menuToggle.setAttribute("aria-label", "Menüyü aç");
+
             menuToggle.textContent = "☰";
+
         });
+
     });
+
 }
 
 // ==========================================
@@ -216,3 +253,6 @@ if (menuToggle && navLinks) {
 // ==========================================
 
 renderProjects();
+
+console.log("MY IDEAS başarıyla yüklendi!");
+console.log("Toplam proje:", projects.length);
