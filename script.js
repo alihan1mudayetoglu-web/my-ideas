@@ -1,33 +1,50 @@
 
+// ==========================================
+// MY IDEAS - PROJECTS
+// ==========================================
+
 const projects = [
     {
-        name: "Kişisel Portfolyo",
+        title: "Kişisel Portfolyo",
         category: "Web",
-        description: "Kişisel bilgilerimi ve yazılım çalışmalarımı tanıttığım web sitesi.",
+        description: "Kendimi, yazılım çalışmalarımı ve projelerimi tanıttığım kişisel web sitem.",
         icon: "💻",
         color: "purple",
         url: "https://alihan1mudayetoglu-web.github.io/alihan.com/",
         status: "Yayında"
     },
     {
-        name: "YazıHız",
+        title: "YazıHız",
         category: "Araçlar",
         description: "Klavye hızını ölçebileceğin, rekorlarını takip edebileceğin ve mini oyunlar oynayabileceğin platform.",
         icon: "⌨️",
         color: "green",
-        url: "",
-        status: "Bağlantı bekleniyor"
+        url: "https://alihan1mudayetoglu-web.github.io/yazihiz/",
+        status: "Yayında"
     },
     {
-        name: "SiberAjan",
+        title: "SiberAjan",
         category: "Diğer",
         description: "Siber güvenlik görevleri, şifre güvenliği ve oltalama farkındalığı üzerine interaktif eğitim.",
         icon: "🛡️",
-        color: "green",
-        url: "",
-        status: "Bağlantı bekleniyor"
+        color: "blue",
+        url: "https://alihan1mudayetoglu-web.github.io/siber-ajan/",
+        status: "Yayında"
     }
+    {
+    title: "PLAYZONE",
+    category: "Oyun",
+    description: "Birbirinden eğlenceli oyunları tek bir platformda keşfet ve oyna.",
+    icon: "🎮",
+    color: "purple",
+    url: "https://alihan1mudayetoglu-web.github.io/PLAYZONE/",
+    status: "Yayında"
+    },
 ];
+
+// ==========================================
+// HTML ELEMENTLERİ
+// ==========================================
 
 const projectsGrid = document.getElementById("projectsGrid");
 const searchInput = document.getElementById("searchInput");
@@ -36,101 +53,166 @@ const projectCount = document.getElementById("projectCount");
 
 let selectedCategory = "Tümü";
 
+// ==========================================
+// HTML GÜVENLİK
+// ==========================================
+
 function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, char => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[char]);
+    return String(value).replace(/[&<>"']/g, character => {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[character];
+    });
 }
 
+// ==========================================
+// PROJELERİ GÖSTER
+// ==========================================
+
 function renderProjects() {
-    const searchText = searchInput.value.toLocaleLowerCase("tr-TR");
+    if (!projectsGrid) return;
+
+    const searchText = searchInput
+        ? searchInput.value.toLocaleLowerCase("tr-TR").trim()
+        : "";
 
     const filteredProjects = projects.filter(project => {
         const matchesCategory =
             selectedCategory === "Tümü" ||
             project.category === selectedCategory;
 
-        const matchesSearch =
-            project.name.toLocaleLowerCase("tr-TR").includes(searchText) ||
-            project.description.toLocaleLowerCase("tr-TR").includes(searchText);
+        const searchableText = (
+            project.title + " " +
+            project.description + " " +
+            project.category
+        ).toLocaleLowerCase("tr-TR");
+
+        const matchesSearch = searchableText.includes(searchText);
 
         return matchesCategory && matchesSearch;
     });
 
-    projectCount.textContent =
-        `${filteredProjects.length.toString().padStart(2, "0")} PROJECTS`;
+    projectsGrid.innerHTML = "";
 
-    projectsGrid.innerHTML = filteredProjects.map(project => `
-        <article class="project-card">
-            <div class="project-image ${escapeHTML(project.color)}">
-                <span>${escapeHTML(project.icon)}</span>
+    filteredProjects.forEach(project => {
+        const card = document.createElement("article");
+
+        card.className = "project-card";
+
+        const title = escapeHTML(project.title);
+        const category = escapeHTML(project.category);
+        const description = escapeHTML(project.description);
+        const icon = escapeHTML(project.icon);
+        const color = escapeHTML(project.color);
+        const status = escapeHTML(project.status);
+
+        const hasLink = Boolean(project.url);
+
+        card.innerHTML = `
+            <div class="project-image ${color}">
+                <span>${icon}</span>
             </div>
 
             <div class="project-info">
-                <span class="project-category">
-                    ${escapeHTML(project.category)}
-                </span>
+                <span class="project-category">${category}</span>
 
-                <h3>${escapeHTML(project.name)}</h3>
+                <h3>${title}</h3>
 
-                <p>${escapeHTML(project.description)}</p>
+                <p>${description}</p>
 
                 <div class="project-bottom">
-                    <span class="project-status">
-                        ${escapeHTML(project.status)}
-                    </span>
+                    <span class="project-status">${status}</span>
 
                     ${
-                        project.url
-                        ? `<a class="project-link" href="${escapeHTML(project.url)}">
-                            Siteyi İncele ↗
-                           </a>`
-                        : `<span class="project-link disabled">
-                            Bağlantı bekleniyor
-                           </span>`
+                        hasLink
+                            ? `<a href="${escapeHTML(project.url)}"
+                                 class="project-link"
+                                 target="_blank"
+                                 rel="noopener noreferrer">
+                                 Siteyi İncele ↗
+                               </a>`
+                            : `<span class="project-link">Yakında</span>`
                     }
                 </div>
             </div>
-        </article>
-    `).join("");
+        `;
 
-    emptyMessage.style.display =
-        filteredProjects.length === 0 ? "block" : "none";
+        projectsGrid.appendChild(card);
+    });
+
+    // Proje sayısını güncelle
+    if (projectCount) {
+        projectCount.textContent =
+            `${String(filteredProjects.length).padStart(2, "0")} PROJECTS`;
+    }
+
+    // Sonuç bulunamadığında mesajı göster
+    if (emptyMessage) {
+        emptyMessage.style.display =
+            filteredProjects.length === 0 ? "block" : "none";
+    }
 }
 
-searchInput.addEventListener("input", renderProjects);
+// ==========================================
+// ARAMA
+// ==========================================
 
-document.querySelectorAll(".filter").forEach(button => {
+if (searchInput) {
+    searchInput.addEventListener("input", renderProjects);
+}
+
+// ==========================================
+// KATEGORİ FİLTRELERİ
+// ==========================================
+
+const filterButtons = document.querySelectorAll(".filter");
+
+filterButtons.forEach(button => {
     button.addEventListener("click", () => {
-        document.querySelector(".filter.active")?.classList.remove("active");
+        filterButtons.forEach(filter => {
+            filter.classList.remove("active");
+        });
 
         button.classList.add("active");
-        selectedCategory = button.dataset.category;
+
+        selectedCategory = button.dataset.category || "Tümü";
 
         renderProjects();
     });
 });
 
-// Mobil menü
+// ==========================================
+// MOBİL MENÜ
+// ==========================================
+
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", () => {
-    navLinks.classList.toggle("active");
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", () => {
+        const isOpen = navLinks.classList.toggle("active");
 
-    const isOpen = navLinks.classList.contains("active");
-    menuToggle.setAttribute("aria-expanded", isOpen);
-});
-
-navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-        navLinks.classList.remove("active");
-        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.textContent = isOpen ? "✕" : "☰";
     });
-});
+
+    navLinks.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", () => {
+            navLinks.classList.remove("active");
+            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.textContent = "☰";
+        });
+    });
+}
+
+// ==========================================
+// SAYFA AÇILDIĞINDA
+// ==========================================
 
 renderProjects();
