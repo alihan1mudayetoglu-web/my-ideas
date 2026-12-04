@@ -6,9 +6,9 @@
 const projects = [
 
     {
-        name: "Kişisel Portfolyo",
+        name: "Alihan Portfolio",
         category: "Web",
-        description: "Kişisel bilgilerimi ve yazılım çalışmalarımı tanıttığım web sitesi.",
+        description: "Kişisel bilgilerimi, yazılım çalışmalarımı ve projelerimi tanıttığım kişisel web sitem.",
         icon: "💻",
         color: "purple",
         url: "https://alihan1mudayetoglu-web.github.io/alihan.com/",
@@ -16,23 +16,33 @@ const projects = [
     },
 
     {
-        name: "Klavye Hız Testi",
+        name: "YazıHız",
         category: "Araçlar",
-        description: "Yazma hızını ölçebileceğin ve mini oyunlar oynayabileceğin uygulama.",
+        description: "Klavye hızını ölçebileceğin, WPM rekorlarını takip edebileceğin ve mini oyunlar oynayabileceğin platform.",
         icon: "⌨️",
+        color: "green",
+        url: "",
+        status: "Bağlantı bekleniyor"
+    },
+
+    {
+        name: "SiberAjan",
+        category: "Araçlar",
+        description: "Siber güvenlik ve teknoloji üzerine geliştirdiğim dijital projem.",
+        icon: "🛡️",
         color: "blue",
         url: "",
         status: "Bağlantı bekleniyor"
     },
 
     {
-        name: "Oyun Platformu",
+        name: "GameHub",
         category: "Oyun",
-        description: "Birbirinden farklı tarayıcı oyunlarını bir araya getiren platform.",
+        description: "Farklı tarayıcı oyunlarını bir araya getiren oyun platformum.",
         icon: "🎮",
-        color: "green",
+        color: "orange",
         url: "",
-        status: "Bağlantı bekleniyor"
+        status: "Yakında"
     }
 
 ];
@@ -102,17 +112,15 @@ function renderProjects() {
             gradients[project.color] || gradients.purple;
 
         const action = project.url
-            ? `<a class="project-link" href="${escapeHTML(project.url)}">Projeyi Aç ↗</a>`
-            : `<span class="project-status">Yakında</span>`;
+            ? `<a class="project-link" href="${escapeHTML(project.url)}">Siteyi İncele ↗</a>`
+            : `<span class="project-status">Bağlantı bekleniyor</span>`;
 
         card.innerHTML = `
 
             <div class="project-image" style="background:${background}">
-
                 <span class="placeholder-icon">
                     ${escapeHTML(project.icon)}
                 </span>
-
             </div>
 
             <div class="project-info">
