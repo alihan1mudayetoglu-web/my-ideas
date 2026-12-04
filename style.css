@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -230,7 +231,8 @@ button, input {
     font-weight: 800;
 }
 
-.section-heading h2, .about-section h2 {
+.section-heading h2,
+.about-section h2 {
     font-size: 42px;
     margin-top: 13px;
     letter-spacing: -2px;
@@ -240,7 +242,8 @@ button, input {
     color: #9b82ff;
 }
 
-.section-heading p, .about-section p {
+.section-heading p,
+.about-section p {
     color: #858591;
     font-size: 14px;
     margin-top: 12px;
@@ -309,7 +312,8 @@ button, input {
     transition: .3s;
 }
 
-.filter:hover, .filter.active {
+.filter:hover,
+.filter.active {
     color: white;
     background: #9b82ff;
     border-color: #9b82ff;
@@ -353,6 +357,24 @@ button, input {
 
 .project-card:hover .placeholder-icon {
     transform: scale(1.2) rotate(-5deg);
+}
+
+/* PROJE RENKLERİ */
+
+.project-image.purple {
+    background: linear-gradient(135deg, #35245f, #171526);
+}
+
+.project-image.green {
+    background: linear-gradient(135deg, #104c43, #121c20);
+}
+
+.project-image.blue {
+    background: linear-gradient(135deg, #183b68, #111725);
+}
+
+.project-image.orange {
+    background: linear-gradient(135deg, #63401d, #211812);
 }
 
 .project-info {
@@ -458,7 +480,8 @@ footer {
     flex-wrap: wrap;
 }
 
-footer p, footer > span {
+footer p,
+footer > span {
     color: #777783;
     font-size: 10px;
 }
@@ -484,6 +507,7 @@ footer p, footer > span {
 /* RESPONSIVE */
 
 @media (max-width: 900px) {
+
     .projects-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -494,6 +518,7 @@ footer p, footer > span {
 }
 
 @media (max-width: 600px) {
+
     .navbar {
         height: 70px;
     }
@@ -510,6 +535,8 @@ footer p, footer > span {
         gap: 22px;
         border-bottom: 1px solid #30303c;
     }
+
+    /* MOBİL MENÜ DÜZELTMESİ */
 
     .nav-links.open {
         display: flex;
@@ -541,7 +568,8 @@ footer p, footer > span {
         padding: 75px 6%;
     }
 
-    .section-heading h2, .about-section h2 {
+    .section-heading h2,
+    .about-section h2 {
         font-size: 34px;
     }
 
