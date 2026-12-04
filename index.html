@@ -1,1 +1,137 @@
 
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MY IDEAS - Alihan'ın dijital proje merkezi.">
+    <title>MY IDEAS | Projects</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+
+    <header class="navbar">
+        <a href="#home" class="logo">MY<span>IDEAS.</span></a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Ana Sayfa</a>
+            <a href="#projects">Projeler</a>
+            <a href="#about">Hakkımda</a>
+        </nav>
+
+        <a href="#projects" class="nav-button">Projeleri Keşfet ↗</a>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+    </header>
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="status">
+                <span class="status-dot"></span>
+                MY DIGITAL WORLD
+            </div>
+
+            <h1>
+                Fikirlerimi<br>
+                <span>gerçeğe</span> dönüştürüyorum.
+            </h1>
+
+            <p>
+                Tasarladığım, geliştirdiğim ve hayata geçirdiğim
+                projelerin tamamı tek bir yerde.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#projects" class="primary-button">Projeleri Keşfet ↗</a>
+                <a href="#about" class="secondary-button">Hakkımda</a>
+            </div>
+
+            <div class="hero-bottom">
+                <span>DESIGNED & DEVELOPED BY ALIHAN</span>
+                <span>IDEAS → PROJECTS → REALITY</span>
+            </div>
+
+        </section>
+
+        <section class="projects-section" id="projects">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">MY COLLECTION</span>
+                    <h2>Projelerim<span>.</span></h2>
+                    <p>Geliştirdiğim bütün projeler tek bir yerde.</p>
+                </div>
+
+                <div class="project-count" id="projectCount">00 PROJECTS</div>
+            </div>
+
+            <div class="search-area">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input type="text" id="searchInput" placeholder="Proje ara...">
+                </div>
+
+                <div class="filters">
+                    <button class="filter active" data-category="Tümü">Tümü</button>
+                    <button class="filter" data-category="Web">Web</button>
+                    <button class="filter" data-category="Oyun">Oyun</button>
+                    <button class="filter" data-category="Araçlar">Araçlar</button>
+                    <button class="filter" data-category="Diğer">Diğer</button>
+                </div>
+
+            </div>
+
+            <div class="projects-grid" id="projectsGrid"></div>
+
+            <div class="empty-message" id="emptyMessage">
+                Aradığın proje bulunamadı.
+            </div>
+
+        </section>
+
+        <section class="about-section" id="about">
+
+            <span class="section-label">ABOUT ME</span>
+
+            <h2>Merhaba, ben <span>Alihan.</span></h2>
+
+            <p>
+                Yazılım dünyasında kendimi geliştiren,
+                yeni fikirler üreten ve bunları projelere
+                dönüştürmeyi seven bir öğrenciyim.
+            </p>
+
+            <div class="skills">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Python</span>
+                <span>AI</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <a href="#home" class="logo">MY<span>IDEAS.</span></a>
+        <p>© 2026 MY IDEAS. All rights reserved.</p>
+        <span>MADE WITH IDEAS BY ALIHAN.</span>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
