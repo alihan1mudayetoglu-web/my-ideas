@@ -2,6 +2,7 @@
 // MY IDEAS - PROJECTS
 // ==========================================
 
+
 const projects = [
     {
         title: "Kişisel Portfolyo",
@@ -51,8 +52,19 @@ const projects = [
         color: "blue",
         url: "https://alihan1mudayetoglu-web.github.io/futbol/",
         status: "Yayında"
+    },
+
+    {
+        title: "Vice City",
+        category: "Oyun",
+        description: "Kendi yaptığım GTA benzeri güzel bir oyun.",
+        icon: "🕹️",
+        color: "green",
+        url: "https://alihan1mudayetoglu-web.github.io/vice-city/",
+        status: "Yayında"
     }
 ];
+
 
 
 // ==========================================
