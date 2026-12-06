@@ -48,7 +48,7 @@ const projects = [
         category: "Oyun",
         description: "Kendi yaptığım detaylı bir futbol oyunu.",
         icon: "⚽",
-        color: "red",
+        color: "blue",
         url: "https://alihan1mudayetoglu-web.github.io/futbol/",
         status: "Yayında"
     }
