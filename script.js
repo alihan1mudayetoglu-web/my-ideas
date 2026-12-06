@@ -43,6 +43,15 @@ const projects = [
         url: "https://alihan1mudayetoglu-web.github.io/PLAYZONE/",
         status: "Yayında"
     }
+    {
+        title: "Futbol Oyunu",
+        category: "Oyun",
+        description: "Kendi yaptığım detaylı bir futbol oyunu.",
+        icon: "⚽",
+        color: "red",
+        url: "https://alihan1mudayetoglu-web.github.io/futbol/",
+        status: "Yayında"
+    }
 ];
 
 // ==========================================
