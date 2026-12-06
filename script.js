@@ -13,7 +13,6 @@ const projects = [
         url: "https://alihan1mudayetoglu-web.github.io/alihan.com/",
         status: "Yayında"
     },
-
     {
         title: "YazıHız",
         category: "Araçlar",
@@ -23,17 +22,15 @@ const projects = [
         url: "https://alihan1mudayetoglu-web.github.io/yazihiz/",
         status: "Yayında"
     },
-
     {
         title: "SiberAjan",
         category: "Diğer",
-        description: "Siber güvenlik görevleri, şifre güvenliği ve oltalama farkındalığı üzerine interaktif eğitim.",
+        description: "Siber güvenlik görevleri, şifre güvenliği ve oltalama farkındalığı üzerine interaktif eğitim platformu.",
         icon: "🛡️",
         color: "blue",
         url: "https://alihan1mudayetoglu-web.github.io/siber-ajan/",
         status: "Yayında"
     },
-
     {
         title: "PLAYZONE",
         category: "Oyun",
@@ -43,28 +40,34 @@ const projects = [
         url: "https://alihan1mudayetoglu-web.github.io/PLAYZONE/",
         status: "Yayında"
     },
-
     {
         title: "Futbol Oyunu",
         category: "Oyun",
-        description: "Kendi yaptığım detaylı bir futbol oyunu.",
+        description: "Kendi geliştirdiğim detaylı bir futbol oyunu.",
         icon: "⚽",
         color: "blue",
         url: "https://alihan1mudayetoglu-web.github.io/futbol/",
         status: "Yayında"
     },
-
     {
         title: "Vice City",
         category: "Oyun",
-        description: "Kendi yaptığım GTA benzeri güzel bir oyun.",
+        description: "GTA tarzından ilham alarak geliştirdiğim açık dünya oyunu.",
         icon: "🕹️",
         color: "green",
         url: "https://alihan1mudayetoglu-web.github.io/vice-city/",
         status: "Yayında"
+    },
+    {
+        title: "Rage Arena",
+        category: "Oyun",
+        description: "Mortal Kombat ve Tekken tarzından ilham alan, kendi geliştirdiğim dövüş oyunu.",
+        icon: "👊",
+        color: "purple",
+        url: "https://alihan1mudayetoglu-web.github.io/rage-arena/",
+        status: "Yayında"
     }
 ];
-
 
 
 // ==========================================
