@@ -1,4 +1,3 @@
-
 // ==========================================
 // MY IDEAS - PROJECTS
 // ==========================================
@@ -42,7 +41,8 @@ const projects = [
         color: "purple",
         url: "https://alihan1mudayetoglu-web.github.io/PLAYZONE/",
         status: "Yayında"
-    }
+    },
+
     {
         title: "Futbol Oyunu",
         category: "Oyun",
@@ -53,6 +53,7 @@ const projects = [
         status: "Yayında"
     }
 ];
+
 
 // ==========================================
 // HTML ELEMENTLERİ
