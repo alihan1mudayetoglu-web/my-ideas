@@ -25,7 +25,7 @@ const projects = [
 
     {
         title: "SiberAjan",
-        category: "Diğer",
+        category: "Güvenlik",
         description: "Siber güvenlik görevleri, şifre güvenliği ve oltalama farkındalığı üzerine interaktif eğitim.",
         icon: "🛡️",
         color: "blue",
