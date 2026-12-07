@@ -3,6 +3,7 @@
 // ==========================================
 
 
+
 const projects = [
     {
         title: "Kişisel Portfolyo",
@@ -67,18 +68,17 @@ const projects = [
         url: "https://alihan1mudayetoglu-web.github.io/rage-arena/",
         status: "Yayında"
     },
-    const projects = [
     {
         title: "Kızıl Gölge",
         category: "Oyun",
-        description: "Kendi yaptığım küçük bir dövüş oyununun 2. versiyonu.",
-        description: "Yakında Düzeltilecek",
+        description: "Kendi yaptığım küçük bir dövüş oyununun 2. versiyonu. Yakında düzeltilecek.",
         icon: "🥷",
         color: "purple",
         url: "https://alihan1mudayetoglu-web.github.io/kizil-golge/",
         status: "Yayında"
     }
 ];
+
 
 
 // ==========================================
