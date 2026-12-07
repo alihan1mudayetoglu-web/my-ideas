@@ -63,8 +63,19 @@ const projects = [
         category: "Oyun",
         description: "Mortal Kombat ve Tekken tarzından ilham alan, kendi geliştirdiğim dövüş oyunu.",
         icon: "👊",
-        color: "purple",
+        color: "blue",
         url: "https://alihan1mudayetoglu-web.github.io/rage-arena/",
+        status: "Yayında"
+    },
+    const projects = [
+    {
+        title: "Kızıl Gölge",
+        category: "Oyun",
+        description: "Kendi yaptığım küçük bir dövüş oyununun 2. versiyonu.",
+        description: "Yakında Düzeltilecek",
+        icon: "🥷",
+        color: "purple",
+        url: "https://alihan1mudayetoglu-web.github.io/kizil-golge/",
         status: "Yayında"
     }
 ];
@@ -96,7 +107,7 @@ function escapeHTML(value) {
         };
 
         return entities[character];
-    });
+    })
 }
 
 // ==========================================
